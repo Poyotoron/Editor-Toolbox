@@ -2,6 +2,20 @@
 
 このプロジェクトの変更履歴。バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に従う。
 
+## [Unreleased]
+
+複数の unitypackage を順番にインポートするウィンドウを追加した。うまく動いていなかった Prefab Variant の名前の機能を削除した。
+
+### Added
+- **unitypackage の連続インポート**: `Tools > Poyo's Editor Toolbox > Import Packages…` のウィンドウに unitypackage を並べ、上から順にインポートできる。ほかの機能と違って ON / OFF の項目は無く、このウィンドウで始めたときだけ動く。
+  - インポートするファイルを前もって選べる。Unity のインポート画面と同じく、プロジェクトに無いファイルに NEW、中身が違うファイルに更新のマークを付け、中身が同じファイルは灰色にしてインポートしない。
+  - Irodori Colorizer がオンなら、フォルダに付ける色ラベルを前もって選べる。インポートしたあとに付く。
+  - スクリプトを含む unitypackage のあとは、コンパイルが終わってから次へ進む。途中で失敗したら止め、原因を直せば失敗した行から続けられる。
+  - 完了通知は、unitypackage ごとではなく、全部終わったときに 1 回だけ出す。
+
+### Removed
+- **Prefab Variant の名前の機能**（`Prefab Variant の名前に「Variant」を付けない`）を削除した。Variant の名前は Unity の標準どおり「〇〇 Variant」になる。
+
 ## [0.3.0] - 2026-11-05
 
 名前を「Marshmallow Jar」から「Poyo's Editor Toolbox」に変えた。lilToon と Poiyomi の距離クリッピングキャンセラーをまとめて切り替えるページを追加した。

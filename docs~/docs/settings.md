@@ -42,7 +42,6 @@ Project Settings でチェックを切り替えた項目は、このプロジェ
 | 項目 | 内容 |
 |---|---|
 | Hierarchy に表示 / EditorOnly のチェックボックスを出す | [Hierarchy のチェックボックス](hierarchy.md) |
-| Prefab Variant の名前に「Variant」を付けない | [Prefab Variant の名前](variant.md) |
 | シーンのライティングとカメラを整える | [シーンのライティング](scene-lighting.md) |
 | VRChat SDK に名前とサムネイルを自動入力する | [VRChat SDK への自動入力](sdk-autofill.md)。VRChat SDK - Avatars 3.10.0 以降が無いときは選べません |
 | Inspector に「別ウィンドウで開く」ボタンを出す | [Inspector を別ウィンドウで開く](inspector.md) |
