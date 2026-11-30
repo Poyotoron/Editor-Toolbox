@@ -19,6 +19,8 @@ namespace Poyo.EditorToolbox.Editor
         private static readonly GUIContent ChangedBadgeTooltip = new GUIContent(string.Empty, ChangedTooltip);
         private static readonly GUIContent NoLabel = new GUIContent("ラベルなし");
         private static readonly GUIContent UnknownLabel = new GUIContent("（不明なラベル）");
+        private static readonly GUIContent ProjectLabelTooltip =
+            new GUIContent(string.Empty, "プロジェクトで今付いているラベルです。インポートしても変えません。");
         private static readonly Texture FolderIcon = EditorGUIUtility.IconContent("Folder Icon").image;
         private static readonly GUIContent NewBadge =
             new GUIContent(EditorGUIUtility.FindTexture("PackageBadgeNew"), NewTooltip);
@@ -36,6 +38,7 @@ namespace Poyo.EditorToolbox.Editor
             internal int unchangedCount;
             internal int selectedCount;
             internal string labelId;
+            internal string projectLabelId;
             internal GUIContent nameContent;
             internal GUIContent iconContent;
             internal GUIContent badge;
@@ -58,6 +61,7 @@ namespace Poyo.EditorToolbox.Editor
         private IReadOnlyList<PackageImportLabel> _labels;
         private PackageImportItem _item;
         private GUIStyle _nameStyle;
+        private GUIStyle _projectLabelStyle;
         private bool _editable;
         private bool _labelsAvailable;
 
@@ -128,18 +132,21 @@ namespace Poyo.EditorToolbox.Editor
                 row.state = PackageImportComparer.GetState(entry);
             }
 
-            foreach (var label in _item.folderLabels)
-            {
-                if (_rowsByPath.TryGetValue(label.path, out var row))
-                {
-                    row.labelId = label.labelId;
-                }
-            }
-
+            var queue = PackageImportQueue.Instance;
+            var getProjectLabelId = PackageImportLabelBridge.IsAvailable ? PackageImportLabelBridge.GetProjectLabelId : null;
             // NOTE: 子を先に集計すると、親フォルダのチェックにも配下の葉を反映できる。
             for (int i = _rows.Count - 1; i >= 0; i--)
             {
                 var row = _rows[i];
+                if (row.isFolder)
+                {
+                    row.labelId = queue.GetFolderLabel(row.path);
+                    if (getProjectLabelId != null && AssetDatabase.IsValidFolder(row.path))
+                    {
+                        row.projectLabelId = getProjectLabelId(AssetDatabase.AssetPathToGUID(row.path));
+                    }
+                }
+
                 if (row.guid == null)
                 {
                     row.state = AssetDatabase.IsValidFolder(row.path)
@@ -312,6 +319,7 @@ namespace Poyo.EditorToolbox.Editor
         {
             var content = NoLabel;
             bool hasColor = false;
+            bool showProjectLabel = false;
             var color = default(Color);
             if (!string.IsNullOrEmpty(row.labelId))
             {
@@ -325,6 +333,18 @@ namespace Poyo.EditorToolbox.Editor
                 {
                     content = UnknownLabel;
                 }
+            }
+            else if (!string.IsNullOrEmpty(row.projectLabelId) &&
+                _labelsById.TryGetValue(row.projectLabelId, out var projectLabel))
+            {
+                hasColor = true;
+                showProjectLabel = true;
+                color = projectLabel.Color;
+                content = _labelNames[row.projectLabelId];
+                _projectLabelStyle = _projectLabelStyle ?? new GUIStyle(EditorStyles.miniLabel)
+                {
+                    normal = { textColor = Color.gray }
+                };
             }
 
             using (new EditorGUI.DisabledScope(!_editable))
@@ -342,7 +362,11 @@ namespace Poyo.EditorToolbox.Editor
                 }
 
                 GUI.Label(new Rect(textX, rect.y, rect.xMax - textX - 16f, rect.height),
-                    content, EditorStyles.miniLabel);
+                    content, showProjectLabel ? _projectLabelStyle : EditorStyles.miniLabel);
+                if (showProjectLabel)
+                {
+                    GUI.Label(rect, ProjectLabelTooltip, GUIStyle.none);
+                }
             }
         }
 
@@ -351,7 +375,14 @@ namespace Poyo.EditorToolbox.Editor
             var item = _item;
             string path = row.path;
             var menu = new GenericMenu();
-            menu.AddItem(NoLabel, string.IsNullOrEmpty(row.labelId), () => SetLabel(item, path, null));
+            var clearLabel = NoLabel;
+            if (!string.IsNullOrEmpty(row.projectLabelId) &&
+                _labelsById.TryGetValue(row.projectLabelId, out var projectLabel))
+            {
+                clearLabel = new GUIContent($"今のラベルのまま（{projectLabel.Name}）");
+            }
+
+            menu.AddItem(clearLabel, string.IsNullOrEmpty(row.labelId), () => SetLabel(item, path, null));
             menu.AddSeparator(string.Empty);
             foreach (var label in _labels)
             {
@@ -369,12 +400,7 @@ namespace Poyo.EditorToolbox.Editor
                 return;
             }
 
-            item.folderLabels.RemoveAll(label => label.path == path);
-            if (labelId != null)
-            {
-                item.folderLabels.Add(new PackageImportFolderLabel { path = path, labelId = labelId });
-            }
-
+            PackageImportQueue.Instance.SetFolderLabel(path, labelId);
             row.labelId = labelId;
             Changed?.Invoke();
         }

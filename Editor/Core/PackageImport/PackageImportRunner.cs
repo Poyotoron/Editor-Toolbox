@@ -413,10 +413,19 @@ namespace Poyo.EditorToolbox.Editor
                 return;
             }
 
-            var guidsByLabel = new Dictionary<string, List<string>>(StringComparer.Ordinal);
-            foreach (var label in item.folderLabels)
+            var folderPaths = UnityPackageSelection.GetParentPaths(item.entries);
+            foreach (var entry in item.entries)
             {
-                if (!AssetDatabase.IsValidFolder(label.path))
+                if (entry.isFolder)
+                {
+                    folderPaths.Add(entry.path);
+                }
+            }
+
+            var guidsByLabel = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            foreach (var label in PackageImportQueue.Instance.folderLabels)
+            {
+                if (!folderPaths.Contains(label.path) || !AssetDatabase.IsValidFolder(label.path))
                 {
                     continue;
                 }

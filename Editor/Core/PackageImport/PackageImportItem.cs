@@ -12,7 +12,6 @@ namespace Poyo.EditorToolbox.Editor
         public long fileLastWriteTicks;
         public List<UnityPackageEntry> entries = new List<UnityPackageEntry>();
         public List<string> excludedGuids = new List<string>();
-        public List<PackageImportFolderLabel> folderLabels = new List<PackageImportFolderLabel>();
         public PackageImportStatus status;
         public string message = string.Empty;
     }

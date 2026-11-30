@@ -10,6 +10,7 @@ namespace Poyo.EditorToolbox.IrodoriColorizer.Editor
         static IrodoriPackageImportRegistration()
         {
             PackageImportLabelBridge.GetLabels = GetLabels;
+            PackageImportLabelBridge.GetProjectLabelId = GetProjectLabelId;
             PackageImportLabelBridge.ApplyProjectLabel = IrodoriMenu.ApplyProject;
         }
 
@@ -23,6 +24,11 @@ namespace Poyo.EditorToolbox.IrodoriColorizer.Editor
             }
 
             return labels;
+        }
+
+        private static string GetProjectLabelId(string guid)
+        {
+            return IrodoriMenu.GetCommonProjectLabel(new[] { guid });
         }
     }
 }

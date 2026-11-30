@@ -16,6 +16,7 @@ namespace Poyo.EditorToolbox.Editor
 
         public int schemaVersion = 1;
         public List<PackageImportItem> items = new List<PackageImportItem>();
+        public List<PackageImportFolderLabel> folderLabels = new List<PackageImportFolderLabel>(); // 同じパスのフォルダには一覧全体で同じ色ラベルを使う。
         public bool running;
         public int currentIndex = -1;
         public PackageImportPhase phase;
@@ -29,6 +30,20 @@ namespace Poyo.EditorToolbox.Editor
 
         internal static PackageImportQueue Instance => _instance ?? (_instance = Load());
         internal static int Version { get; private set; }
+
+        internal string GetFolderLabel(string path)
+        {
+            return folderLabels.Find(label => string.Equals(label.path, path, StringComparison.Ordinal))?.labelId;
+        }
+
+        internal void SetFolderLabel(string path, string labelId)
+        {
+            folderLabels.RemoveAll(label => string.Equals(label.path, path, StringComparison.Ordinal));
+            if (labelId != null)
+            {
+                folderLabels.Add(new PackageImportFolderLabel { path = path, labelId = labelId });
+            }
+        }
 
         internal void Save()
         {
@@ -124,6 +139,7 @@ namespace Poyo.EditorToolbox.Editor
                 }
 
                 queue.items = queue.items ?? new List<PackageImportItem>();
+                queue.folderLabels = queue.folderLabels ?? new List<PackageImportFolderLabel>();
                 queue.pendingAssetGuids = queue.pendingAssetGuids ?? new List<string>();
                 return queue;
             }
