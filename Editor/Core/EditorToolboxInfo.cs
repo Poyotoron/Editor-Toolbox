@@ -5,7 +5,7 @@ namespace Poyo.EditorToolbox.Editor
     {
         public const string PackageId = "net.maaaaa.editor-toolbox";
         public const string DisplayName = "Poyo's Editor Toolbox";
-        public const string Version = "0.3.0";
+        public const string Version = "0.4.0";
         public const string GlobalSettingsKey = PackageId + ".GlobalSettings";
         public const string PreferencesPath = "Preferences/" + DisplayName;
         public const string PreferencesMenuPath = "Tools/" + DisplayName + "/Preferences…";

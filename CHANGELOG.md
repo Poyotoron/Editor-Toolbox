@@ -2,7 +2,7 @@
 
 このプロジェクトの変更履歴。バージョニングは [Semantic Versioning](https://semver.org/lang/ja/) に従う。
 
-## [Unreleased]
+## [0.4.0] - 2026-11-30
 
 複数の unitypackage を順番にインポートするウィンドウを追加した。うまく動いていなかった Prefab Variant の名前の機能を削除した。
 
