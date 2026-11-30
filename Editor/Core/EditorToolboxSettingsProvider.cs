@@ -22,6 +22,10 @@ namespace Poyo.EditorToolbox.Editor
         private static readonly GUIContent BlendShapeDescription = new GUIContent(
             "SkinnedMeshRenderer のブレンドシェイプを、下限と上限を決めたスライダーで動かすウィンドウです。範囲の外の値は入力できません。");
         private static readonly GUIContent OpenBlendShapeContent = new GUIContent("ウィンドウを開く");
+        private static readonly GUIContent PackageImportTitle = new GUIContent("unitypackage の連続インポート");
+        private static readonly GUIContent PackageImportDescription = new GUIContent(
+            "複数の unitypackage を一覧に並べ、上から順にインポートするウィンドウです。インポートするファイルと、フォルダの色ラベルを前もって選べます。");
+        private static readonly GUIContent OpenPackageImportContent = new GUIContent("ウィンドウを開く");
         private static readonly GUIContent ClippingCancellerTitle = new GUIContent("距離クリッピングキャンセラー");
         private static readonly GUIContent ClippingCancellerDescription = new GUIContent(
             "lilToon と Poiyomi の距離クリッピングキャンセラー（カメラが近づいたときにメッシュが欠けて見えるのを抑える設定）を、まとめて切り替えます。");
@@ -42,9 +46,9 @@ namespace Poyo.EditorToolbox.Editor
                 activateHandler = OnActivate,
                 keywords = new HashSet<string>(new[]
                 {
-                    "toolbox", "hierarchy", "editoronly", "variant", "prefab",
+                    "toolbox", "hierarchy", "editoronly",
                     "lighting", "scene", "vrchat", "thumbnail", "inspector", "blendshape", "irodori", "notification", "webhook", "discord", "sound",
-                    "clipping", "liltoon", "poiyomi"
+                    "clipping", "liltoon", "poiyomi", "unitypackage", "import"
                 }),
             };
         }
@@ -109,7 +113,6 @@ namespace Poyo.EditorToolbox.Editor
                 settings.SaveChanges();
                 UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
             }
-            DrawProjectFeature(EditorToolboxToggle.StripVariantSuffix, VariantTitle, VariantDescription, true);
             DrawProjectFeature(EditorToolboxToggle.SceneSetup, SceneTitle, SceneDescription, true);
             DrawSceneButtons(settings);
             DrawProjectFeature(EditorToolboxToggle.VrcSdkAutoFill, SdkTitle,
@@ -128,6 +131,19 @@ namespace Poyo.EditorToolbox.Editor
             if (GUILayout.Button(OpenBlendShapeContent))
             {
                 BlendShapeSliderWindow.Open(null);
+            }
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.Space(6f);
+            EditorGUILayout.LabelField(PackageImportTitle);
+            EditorGUI.indentLevel++;
+            EditorGUILayout.LabelField(PackageImportDescription, DescriptionStyle);
+            EditorGUI.indentLevel--;
+            EditorGUILayout.BeginHorizontal();
+            GUILayout.Space(15f);
+            if (GUILayout.Button(OpenPackageImportContent))
+            {
+                PackageImportWindow.Open();
             }
             EditorGUILayout.EndHorizontal();
 

@@ -4,6 +4,7 @@ namespace Poyo.EditorToolbox.Editor
     public enum EditorToolboxToggle
     {
         HierarchyToggles = 0,
+        // NOTE: この機能は削除した。名前は保存キー、数値はキャッシュの添字なので、値だけ残す。
         StripVariantSuffix = 1,
         SceneSetup = 2,
         VrcSdkAutoFill = 3,

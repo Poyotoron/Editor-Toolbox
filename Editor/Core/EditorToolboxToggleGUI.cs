@@ -23,10 +23,6 @@ namespace Poyo.EditorToolbox.Editor
             new GUIContent("Hierarchy に表示 / EditorOnly のチェックボックスを出す");
         internal static readonly GUIContent HierarchyDescription =
             new GUIContent("行の右端で、オブジェクトの表示（Active）と EditorOnly タグを切り替えられます。");
-        internal static readonly GUIContent VariantTitle =
-            new GUIContent("Prefab Variant の名前に「Variant」を付けない");
-        internal static readonly GUIContent VariantDescription =
-            new GUIContent("Prefab Variant を作ったとき、元と同じ名前で保存します。同じフォルダに同じ名前の Prefab があるときは「Variant」付きのままにします。");
         internal static readonly GUIContent SceneTitle = new GUIContent("シーンのライティングとカメラを整える");
         internal static readonly GUIContent SceneDescription =
             new GUIContent("新しいシーンを、アバターの色味を確かめやすいライティングで作ります。既存のシーンは、開いたときに確認してから変換します。");
@@ -162,6 +158,10 @@ namespace Poyo.EditorToolbox.Editor
         {
             foreach (EditorToolboxToggle toggle in EditorToolboxToggles.All)
             {
+                if (EditorToolboxToggles.IsRetired(toggle))
+                {
+                    continue;
+                }
                 if (EditorToolboxToggles.HasOverride(toggle))
                 {
                     return true;

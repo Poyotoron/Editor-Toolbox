@@ -57,6 +57,12 @@ namespace Poyo.EditorToolbox.Editor
 
         private static void Begin(string packageName)
         {
+            // NOTE: 連続インポートの間は、終わりにまとめて 1 回だけ知らせるため、パッケージごとには数えない。
+            if (PackageImportRunner.IsRunning)
+            {
+                return;
+            }
+
             if (_importActive || !EditorToolboxToggles.IsOn(EditorToolboxToggle.CompletionNotifications))
             {
                 return;

@@ -56,12 +56,12 @@ nav:
   - 設定画面: settings.md
   - エディタ機能:
       - Hierarchy のチェックボックス: hierarchy.md
-      - Prefab Variant の名前: variant.md
       - シーンのライティング: scene-lighting.md
       - VRChat SDK への自動入力: sdk-autofill.md
       - Inspector を別ウィンドウで開く: inspector.md
       - コピーを保存: copy-asset.md
       - ブレンドシェイプのスライダー: blendshape-sliders.md
+      - unitypackage の連続インポート: package-import.md
       - 完了通知: notifications.md
       - 距離クリッピングキャンセラー: clipping-canceller.md
   - Irodori Colorizer:

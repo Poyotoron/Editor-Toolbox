@@ -7,17 +7,17 @@ Poyo's Editor Toolbox は、VRChat のアバター改変で使う Unity エデ�
 | 機能 | 内容 |
 |---|---|
 | [Hierarchy のチェックボックス](hierarchy.md) | Hierarchy の行の右端で、表示（Active）と EditorOnly を切り替える |
-| [Prefab Variant の名前](variant.md) | Variant を作ったとき、名前の末尾に「Variant」を付けない |
 | [シーンのライティング](scene-lighting.md) | アバターの色を確かめやすいライティングでシーンを作る |
 | [VRChat SDK への自動入力](sdk-autofill.md) | 初めてアップロードするアバターの名前とサムネイルを入れる |
 | [Inspector を別ウィンドウで開く](inspector.md) | 選んだオブジェクトに固定した Inspector を、別のウィンドウで開く |
 | [コピーを保存](copy-asset.md) | 保存先と名前を選んで、アセットのコピーを作る |
 | [ブレンドシェイプのスライダー](blendshape-sliders.md) | 下限と上限を決めたスライダーで、ブレンドシェイプを動かす |
+| [unitypackage の連続インポート](package-import.md) | 複数の unitypackage を一覧に並べ、上から順にインポートする |
 | [完了通知](notifications.md) | アップロードやインポートが終わったら、音と Webhook で知らせる |
 | [距離クリッピングキャンセラー](clipping-canceller.md) | lilToon と Poiyomi の距離クリッピングキャンセラーを、まとめて切り替える |
 | [Irodori Colorizer](colorizer.md) | Project と Hierarchy の行に色のラベルを付ける |
 
-入れた直後は、どの機能もオフです。[設定画面](settings.md)で使う機能をオンにしてください。オン・オフは PC のすべてのプロジェクトで共通にでき、プロジェクトごとに変えることもできます。距離クリッピングキャンセラーにはオン・オフが無く、専用のページで切り替えたときだけ動きます。
+入れた直後は、どの機能もオフです。[設定画面](settings.md)で使う機能をオンにしてください。オン・オフは PC のすべてのプロジェクトで共通にでき、プロジェクトごとに変えることもできます。距離クリッピングキャンセラーと unitypackage の連続インポートにはオン・オフが無く、使ったときだけ動きます。
 
 ![Preferences の Poyo's Editor Toolbox のページ](images/et-preferences.png){ .shot loading=lazy }
 
