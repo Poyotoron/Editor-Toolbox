@@ -23,7 +23,7 @@ namespace Poyo.EditorToolbox.Editor
                 activateHandler = OnActivate,
                 keywords = new HashSet<string>(new[]
                 {
-                    "toolbox", "hierarchy", "editoronly", "variant", "prefab", "lighting",
+                    "toolbox", "hierarchy", "editoronly", "lighting",
                     "scene", "vrchat", "thumbnail", "inspector", "irodori", "notification", "webhook", "discord", "sound"
                 }),
             };
@@ -72,7 +72,6 @@ namespace Poyo.EditorToolbox.Editor
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField(FeaturesContent, EditorStyles.boldLabel);
             DrawGlobalFeature(EditorToolboxToggle.HierarchyToggles, HierarchyTitle, HierarchyDescription, true);
-            DrawGlobalFeature(EditorToolboxToggle.StripVariantSuffix, VariantTitle, VariantDescription, true);
             DrawGlobalFeature(EditorToolboxToggle.SceneSetup, SceneTitle, SceneDescription, true);
             DrawGlobalFeature(EditorToolboxToggle.VrcSdkAutoFill, SdkTitle,
                 HasVrcSdk ? SdkDescription : SdkUnavailableDescription, HasVrcSdk);

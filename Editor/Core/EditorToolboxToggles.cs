@@ -30,6 +30,12 @@ namespace Poyo.EditorToolbox.Editor
             return _resolved[(int)toggle];
         }
 
+        // NOTE: 削除した機能の上書きがプロジェクトに残っていても、画面に行が無いので数えない。
+        internal static bool IsRetired(EditorToolboxToggle toggle)
+        {
+            return toggle == EditorToolboxToggle.StripVariantSuffix;
+        }
+
         internal static bool GetInitialValue(EditorToolboxToggle toggle)
         {
             switch (toggle)
